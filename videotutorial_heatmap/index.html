@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- By implementing this line, we make the website adjust to different screen sizes -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bicycle Parking Heatmap</title>
+
+    <!--Leaflet CSS: Here we download the Leaflet stylesheet that we need to display map tiles, zoom buttons and other elements-->
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <!-- Own CSS:Connect the css file to this HTML file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Bicycle Parking Heatmap </h1>
+
+        <p>
+            Visualizing the spatial concentration of bicycle
+            parking facilities using Leaflet.heat.
+        </p>
+    </header>
+    <main>
+
+        <p>
+            Use the layer control in the upper-right corner
+            to switch between individual bicycle parking
+            locations and the heatmap.
+        </p>
+
+        <!-- Interactive map: We create a container for the interactive map and give it the name/id "map". It is now connected in the css and js under this name. -->
+        <div id="map"></div>
+
+        <!-- Heatmap legend: Creation of an container for the legend -->
+        <div class="legend">
+            <span>Low concentration</span>
+            <!-- The actual gradient is defined in the CSS file -->
+            <div class="gradient"></div>
+            <span>High concentration</span>
+        </div>
+            <!-- This is the message that is being displayed. It will be replaced by the actual point coint or an error message if something is not working -->
+        <p id="status">Loading bicycle parking data...</p>
+
+        <!-- Create room for where the data source is being shown -->
+        <p class="source">
+            Data source:
+            <a href="https://www.openstreetmap.org/copyright">
+                OpenStreetMap contributors
+            </a>
+            |
+            Visualization:
+            <a href="https://leaflet.github.io/Leaflet.heat/">
+                Leaflet.heat
+            </a>
+        </p>
+    </main>
+    <!-- Leaflet JavaScript: Loads the library that we need for the map, adding points, zooming etc. -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- Leaflet.heat plugin: This new library allows us to transform geographical point data into an interactive heatmap -->
+    <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+    <!-- Own JavaScript is being linked to the html file -->
+    <script src="script.js"></script>
+</body>
+</html>
